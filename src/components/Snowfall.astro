@@ -1,0 +1,53 @@
+---
+const flakes = Array.from({ length: 48 }, (_, index) => {
+  const duration = 12 + (index * 7 % 17);
+
+  return {
+    '--x': `${index * 37 % 97}%`,
+    '--size': `${1.5 + (index * 3 % 7) / 2}px`,
+    '--opacity': (25 + (index * 13 % 31)) / 100,
+    '--drift': `${index * 19 % 65 - 32}px`,
+    '--duration': `${duration}s`,
+    '--delay': `${-duration * (index * 23 % 47) / 47}s`,
+  };
+});
+---
+
+<div class="snowfall" aria-hidden="true">
+  {flakes.map((style) => <span style={style}></span>)}
+</div>
+
+<style>
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowfall > span {
+  position: absolute;
+  top: -5px;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fff;
+  opacity: var(--opacity);
+  animation: snowfall var(--duration) linear var(--delay) infinite;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translate(var(--drift), calc(100vh + 5px));
+    transform: translate(var(--drift), calc(100dvh + 5px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
+  }
+}
+</style>

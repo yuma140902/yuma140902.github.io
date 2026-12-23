@@ -1,5 +1,6 @@
 import idle1 from '../images/anim/idle_0001.webp';
 import idle2 from '../images/anim/idle_0002.webp';
+import treeSprite from '../images/anim/tree.webp';
 import walk1 from '../images/anim/walk_0001.webp';
 import walk2 from '../images/anim/walk_0002.webp';
 import walk3 from '../images/anim/walk_0003.webp';
@@ -67,13 +68,26 @@ export function crustacean(opts: UiOptions) {
     }
     const ctx = ctx_;
     const SPEED = 4;
+    // Vertical bounds of the visible pixels across all animation frames.
+    const CRAB_TOP = 13;
+    const CRAB_BOTTOM = 46;
 
     function onCanvasResize() {
       canvas.width = window.innerWidth;
-      canvas.height = 30;
+      canvas.height = CRAB_BOTTOM - CRAB_TOP;
     }
     window.addEventListener('resize', onCanvasResize);
     onCanvasResize();
+
+    const tree = new Image(treeSprite.width * 2, treeSprite.height * 2);
+    tree.src = treeSprite.src;
+    tree.alt = '';
+    tree.style.position = 'fixed';
+    tree.style.bottom = '0';
+    tree.style.left = '0';
+    tree.style.pointerEvents = 'none';
+    tree.style.imageRendering = 'pixelated';
+    canvas.before(tree);
 
     type Animation = {
       fps: number;
@@ -127,11 +141,11 @@ export function crustacean(opts: UiOptions) {
 
     const crab: Crab = {
       x: canvas.width / 2 - 32,
-      y: -16,
+      y: -CRAB_TOP,
       bb_x: 0,
-      bb_y: 16,
+      bb_y: CRAB_TOP,
       bb_width: 64,
-      bb_height: 30,
+      bb_height: CRAB_BOTTOM - CRAB_TOP,
       mode: {
         type: 'walk',
         speed: SPEED,

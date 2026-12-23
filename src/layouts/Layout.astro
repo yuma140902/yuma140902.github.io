@@ -3,6 +3,7 @@ import 'uaplus/uaplus.css';
 import 'katex/dist/katex.min.css';
 import { Breadcrumbs } from 'astro-breadcrumbs';
 import 'astro-breadcrumbs/breadcrumbs.css';
+import Snowfall from '../components/Snowfall.astro';
 
 interface Props {
   title: string;
@@ -26,6 +27,8 @@ const ogImageUrl = new URL(Astro.url.pathname.replace(/\/$/, '') + '/ogp.png', A
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#090c1a" />
 
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
@@ -47,10 +50,12 @@ const ogImageUrl = new URL(Astro.url.pathname.replace(/\/$/, '') + '/ogp.png', A
     <title>{title === "yuma14.net"  ? "yuma14.net" : `${title} - yuma14.net`}</title>
 	</head>
 	<body>
+    <Snowfall />
     <header>
       {disable_breadcrumbs ? null : 
         <div class="breadcrumbs-wrapper">
           <Breadcrumbs linkTextFormat='sentence' excludeCurrentPage>
+            <span slot="index"><span aria-hidden="true">🎄</span> Home</span>
             <div slot='separator'>»</div>
           </Breadcrumbs>
         </div>
@@ -125,12 +130,21 @@ footer {
 body {
   padding: 0;
   margin: 0;
+  isolation: isolate;
 }
 </style>
 
 <style is:global>
 :root {
+  color-scheme: only dark;
+  background-color: #090c1a;
+  color: var(--font-color);
+  --font-color: #fff;
   --color-grey: #888888;
+}
+
+a {
+  color: inherit;
 }
 
 @layer reset {
